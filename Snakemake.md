@@ -1,4 +1,4 @@
-## The backbone: Snakemake
+# The backbone: Snakemake
 
 NGS-Pipe uses Snakemake (Koster, 2012), a workflow management system written in
 Python (https://www.python.org/). In combination with a modular backbone, where
@@ -10,7 +10,7 @@ of the rule. Following the same logic, users can easily include or exclude
 complete analysis steps in order to adapt the pre-configured defaults to the
 specific needs of their own experiment.
 
-### Rules
+## Rules
 Each step of the pipeline is executed via a rule that requires a specified
 input and output. Snakemake combines the rules such that a specified output can
 be generated. For example, given the rules below, if the user request the file
@@ -118,6 +118,6 @@ reads, then sorts them,, merges them, removes secondary alignments, marks
 duplicates and lastly removes them before creating the mpileup file before
 invoking VarScan2.
 
-## References
+# References
 Koster, J. and Rahmann, S. (2012). Snakemake–a scalable bioinformatics workflow
 engine. Bioinformatics, 28(19), 2520–2522.
