@@ -1,1 +1,2 @@
-This page contains a description of all tools/rules for DNA sequencing.
+Here we describe the functionality included in NGS-pipe to analyse DNA experiments.
+
