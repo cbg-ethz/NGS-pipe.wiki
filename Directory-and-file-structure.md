@@ -9,6 +9,7 @@ following layout:
 /path/to/fastqs/sample1/PAIREDEND/fastq1_R2.fastq.gz
 /path/to/fastqs/sample1/PAIREDEND/fastq2_R1.fastq.gz
 /path/to/fastqs/sample1/PAIREDEND/fastq2_R2.fastq.gz
+
 /path/to/fastqs/sample2/PAIREDEND/fastq1_R1.fastq.gz
 /path/to/fastqs/sample2/PAIREDEND/fastq1_R2.fastq.gz
 /path/to/fastqs/sample2/PAIREDEND/fastq2_R1.fastq.gz
@@ -19,6 +20,7 @@ following layout:
 ```
 /path/to/fastqs/sample1/SINGLEEND/fastq1.fastq.gz
 /path/to/fastqs/sample1/SINGLEEND/fastq2.fastq.gz
+
 /path/to/fastqs/sample2/SINGLEEND/fastq1.fastq.gz
 /path/to/fastqs/sample2/SINGLEEND/fastq2.fastq.gz
 ```
