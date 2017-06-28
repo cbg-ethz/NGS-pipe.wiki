@@ -26,9 +26,21 @@ After the sequencing reads are aligned against the corresponding reference seque
 * **rule gatk_realign_target_creation, gatk_realign_indels**: Because the read mappers make use of heuristics their alignments are often not optimal. This is especially true for sites harbouring indels. Therefore, it can be very useful to perform a realignment around this sites. In NGS-pipe this is achieved using GATK (McKenna, 2010) functionality.
 * **rule gatk_first_pass_create_recalibration_table, gatk_base_recalibration**: Since the sequencer exhibit systematic biases in many cases, the user can use GATK (McKenna, 2010) functionality to re-assign the base qualities of the reads using a machine learning approach.
 
+# Single nucleotide variant calling
+This section describes the rule that can be used to call single nucleotide variants (SNV) and single nucleotide polymorphisms. For the SNV calling most of the approaches process make use of statistical models that are used to test whether the frequency of a variant in a tumor and a control sample are significantly different. 
+## SNV callers
+* **rule gatk_mutect_2**: MuTect2 (published 2016 as part of GATK (McKenna, 2010))
+* **rule mutect_1**: MuTect (Cibulskis, 2013)
+* **rule varscan_somatic**: VarScan2 (Koboldt, 2012)
+* **rule strelka**: (Saunders, 2012)
+
 # References
 Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer
 for Illumina sequence data. Bioinformatics, 30(4), 2114-2120.
+
+Cibulskis, K., Lawrence, M. S., Carter, S. L., Sivachenko, A., Jaffe, D., Sougnez, C., ... & Getz, G. (2013). Sensitive detection of somatic point mutations in impure and heterogeneous cancer samples. Nature biotechnology, 31(3), 213-219.
+
+Koboldt, D. C., Zhang, Q., Larson, D. E., Shen, D., McLellan, M. D., Lin, L., ... & Wilson, R. K. (2012). VarScan 2: somatic mutation and copy number alteration discovery in cancer by exome sequencing. Genome research, 22(3), 568-576.
 
 Langmead, B., & Salzberg, S. L. (2012). Fast gapped-read alignment with Bowtie 2. Nature methods, 9(4), 357-359.
 
@@ -45,6 +57,10 @@ McKenna, A., Hanna, M., Banks, E., Sivachenko, A., Cibulskis, K., Kernytsky,
 A., ... & DePristo, M. A. (2010). The Genome Analysis Toolkit: a MapReduce
 framework for analyzing next-generation DNA sequencing data. Genome research,
 20(9), 1297-1303.
+
+Saunders, C. T., Wong, W. S., Swamy, S., Becq, J., Murray, L. J., & Cheetham,
+R. K. (2012). Strelka: accurate somatic small-variant calling from sequenced
+tumor–normal sample pairs. Bioinformatics, 28(14), 1811-1817.
 
 Siragusa E. (2015): Approximate string matching for high-throughput sequencing, http://www.diss.fu-berlin.de/diss/receive/FUDISS_thesis_000000099827
 
