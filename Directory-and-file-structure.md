@@ -5,16 +5,22 @@ following layout:
 
 ### Paired-end fastq files
 ```
-/path/to/fastqs/sample/PAIREDEND/fastq1_R1.fastq.gz
-/path/to/fastqs/sample/PAIREDEND/fastq1_R2.fastq.gz
-/path/to/fastqs/sample/PAIREDEND/fastq2_R1.fastq.gz
-/path/to/fastqs/sample/PAIREDEND/fastq2_R2.fastq.gz
+/path/to/fastqs/sample1/PAIREDEND/fastq1_R1.fastq.gz
+/path/to/fastqs/sample1/PAIREDEND/fastq1_R2.fastq.gz
+/path/to/fastqs/sample1/PAIREDEND/fastq2_R1.fastq.gz
+/path/to/fastqs/sample1/PAIREDEND/fastq2_R2.fastq.gz
+/path/to/fastqs/sample2/PAIREDEND/fastq1_R1.fastq.gz
+/path/to/fastqs/sample2/PAIREDEND/fastq1_R2.fastq.gz
+/path/to/fastqs/sample2/PAIREDEND/fastq2_R1.fastq.gz
+/path/to/fastqs/sample2/PAIREDEND/fastq2_R2.fastq.gz
 ```
 
 ### Single-end fastq files
 ```
-/path/to/fastqs/sample/SINGLEEND/fastq1.fastq.gz
-/path/to/fastqs/sample/SINGLEEND/fastq2.fastq.gz
+/path/to/fastqs/sample1/SINGLEEND/fastq1.fastq.gz
+/path/to/fastqs/sample1/SINGLEEND/fastq2.fastq.gz
+/path/to/fastqs/sample2/SINGLEEND/fastq1.fastq.gz
+/path/to/fastqs/sample2/SINGLEEND/fastq2.fastq.gz
 ```
 In order to appropriately create read groups by the employed read mapper there
 must be a tab separated *.tsv* file for each pair of fastq files in the
