@@ -1,11 +1,10 @@
-Here we describe the functionality included in NGS-pipe to analyse DNA experiments. The figure depicted below provides an schematic overview of the general categories we used to cluster the rules provided in NGS-pipe.
+Here we describe the functionality included in NGS-pipe to analyse RNASeq experiments. The figure depicted below provides an schematic overview of the general categories we used to cluster the rules provided in NGS-pipe.
 
 [[images/pipe_step_by_step_overview.png]]
 
 # Adapter removal and quality trimming
 Sometimes the raw sequences contain adapters which need to be removed in order to avoid false positive calls in the analysis. Further, often it is desirable to remove bad quality bases from the raw sequencing files. In order to do so there are two rules available:
 * **rule trimmomatic_paired**: Trimmomatic (Bolger 2014)
-* **rule seqpurge_paired**: SeqPurge (Sturm 2016)
 
 # Alignment
 The raw sequencing files need to be mapped to a reference sequence in order to determine their point of origin.
