@@ -24,7 +24,7 @@ following layout:
 /path/to/fastqs/sample2/SINGLEEND/fastq1.fastq.gz
 /path/to/fastqs/sample2/SINGLEEND/fastq2.fastq.gz
 ```
-In order to appropriately create read groups by the employed read mapper there
+**(ONLY DNA)** In order to appropriately create read groups by the employed read mapper there
 must be a tab separated *.tsv* file for each pair of fastq files in the
 paired-end mode and one *.tsv* file for each fastq file in single-end mode. The
 *.tsv* must contain the following key words:
