@@ -8,7 +8,7 @@ For each rule we give a short description if its functionality deviates from the
 
 # Adapter removal and quality trimming
 Sometimes the raw sequences contain adapters which need to be removed in order to avoid false positive calls in the analysis. Further, often it is desirable to remove bad quality bases from the raw sequencing files. In order to do so there are two rules available:
-* **rule trimmomatic_paired**: Trimmomatic (Bolger 2014)
+* **rule trimmomatic_paired, trimmomatic_single**: Trimmomatic (Bolger 2014)
 * **rule seqpurge_paired**: SeqPurge (Sturm 2016)
 
 # Alignment
