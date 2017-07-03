@@ -56,6 +56,13 @@ There are several approaches to annotate the results of mutation call to link th
 * **rule snpSift_clinVar_annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in ClinVar (Landrum, 2013)  
 * **rule snpSift_dbNSFP_annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in dbNSF (Liu, 2011)  
 
+## Quality checking
+There are many different possibilities to check the quality of an NGS experiment. Here we list the rules that can be used to create quality statistics:
+* **rule fastqc**: [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is used to get general statistics of FASTQ files
+* **rule qualimap_PDF, qualimap_HTML**: Qualimap2 (Okonechnikov, 2015) can be used to get general statistics on SAM/BAM files
+* **rule samtools_flagstat**: SAMtools SAMtools (Li, 2009_b) flagstats provides some basic statistics on SAM/BAM files.
+* **rule multiqc_fastq, multiqc_bam**: MultiQC (Ewels, 2016) can be used to combine the results of other quality checking tools (here FastQC, Qaulimap2, SAMtool's flagstats) across samples.
+
 # References
 Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer
 for Illumina sequence data. Bioinformatics, 30(4), 2114-2120.
@@ -65,6 +72,8 @@ Cibulskis, K., Lawrence, M. S., Carter, S. L., Sivachenko, A., Jaffe, D., Sougne
 Cingolani, P., Platts, A., Wang, L. L., Coon, M., Nguyen, T., Wang, L., ... & Ruden, D. M. (2012a). A program for annotating and predicting the effects of single nucleotide polymorphisms, SnpEff: SNPs in the genome of Drosophila melanogaster strain w1118; iso-2; iso-3. Fly, 6(2), 80-92.
 
 Cingolani, P., Patel, V. M., Coon, M., Nguyen, T., Land, S. J., Ruden, D. M., & Lu, X. (2012b). Using Drosophila melanogaster as a model for genotoxic chemical mutational studies with a new program, SnpSift. Toxicogenomics in non-mammalian species, 3, 35.
+
+Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics, 32(19), 3047-3048.
 
 Forbes, S. A., Beare, D., Gunasekaran, P., Leung, K., Bindal, N., Boutselakis, H., ... & Kok, C. Y. (2014). COSMIC: exploring the world's knowledge of somatic mutations in human cancer. Nucleic acids research, 43(D1), D805-D811.
 
@@ -95,6 +104,8 @@ McKenna, A., Hanna, M., Banks, E., Sivachenko, A., Cibulskis, K., Kernytsky,
 A., ... & DePristo, M. A. (2010). The Genome Analysis Toolkit: a MapReduce
 framework for analyzing next-generation DNA sequencing data. Genome research,
 20(9), 1297-1303.
+
+Okonechnikov, K., Conesa, A., & García-Alcalde, F. (2015). Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data. Bioinformatics, 32(2), 292-294.
 
 Roth, A., Ding, J., Morin, R., Crisan, A., Ha, G., Giuliany, R., ... & Marra, M. A. (2012). JointSNVMix: a probabilistic model for accurate detection of somatic mutations in normal/tumour paired next-generation sequencing data. Bioinformatics, 28(7), 907-913.
 
