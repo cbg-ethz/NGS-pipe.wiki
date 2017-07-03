@@ -45,11 +45,16 @@ This section describes the rule that can be used to call single nucleotide varia
 ## SNV caller combination
 In order to use the strength of several SNV caller there exist different methods to combine their results. In the following we state the ones available via NGS-pipe
 * **rule gatk_variant_combine**: This rule uses GATK's (McKenna, 2010) CombineVariants to combine the output of different SNV callers. The user can, for example, define the number of callers which are required to have identified a variant in order to report it.
-* **SomaticSeq**: SomatiqSeq is a variant caller that uses several other variant callers as input. It that uses a machine learning approach to best combine the input variant caller results. In NGS-pipe we implemented SomaticSeq version 2.0.1 using several rules that can be found in [somatiq_sec_snake.py](https://github.com/cbg-ethz/NGS-pipe/blob/develop/snake/common/variants/somatic_seq_snake.py).
-* **rule rank_combine_variants**: This tool combines the result of different SNV callers using rank information. In order to do so, the correlation between the different used variant callers is computed and a list re-rank variantsid compiled. The idea is that variants identified by several callers with different underlying models get higher rank in the final output file. The tool can be downloaded here: [rank_combination.R](https://github.com/cbg-ethz/WES_Cancer_Sim/blob/master/rank-combination_pipeline/rank_combination.R)
+* **SomaticSeq**: SomatiqSeq is a variant caller that uses several other variant callers as input. It that uses a machine learning approach to best combine the input variant caller results. In NGS-pipe we implemented SomaticSeq version 2.0.1 using several rules that can be found in [somatiq_sec_snake.py](https://github.com/cbg-ethz/NGS-pipe/blob/develop/snake/common/variants/somatic_seq_snake.py). 
+* **rule rank_combine_variants**: This tool combines the result of different SNV callers using rank information. In order to do so, the correlation between the different used variant callers is computed and a list re-rank variants compiled. The idea is that variants identified by several callers with different underlying models get higher rank in the final output file. The tool can be downloaded here: [rank_combination.R](https://github.com/cbg-ethz/WES_Cancer_Sim/blob/master/rank-combination_pipeline/rank_combination.R)
 
 ## Annotation
-There are several approaches to annotate the results of mutation call
+There are several approaches to annotate the results of mutation call to link them to databases or some measure of impact. IN NGS-pipe we provide the following rules to do so:
+* **rule snpEff_annotation**: SnpEff (Cingolani, 2012a)
+* **rule snpSift_dbSNP_Annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in dbSNP (Sherry, 1999, 2001)  
+* **rule snpSift_COSMIC_annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in COSMIC (Forbes, 2014)  
+* **rule snpSift_clinVar_annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in ClinVar (Landrum, 2013)  
+* **rule snpSift_dbNSFP_annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in dbNSF (Liu, 2011)  
 
 # References
 Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer
@@ -57,13 +62,21 @@ for Illumina sequence data. Bioinformatics, 30(4), 2114-2120.
 
 Cibulskis, K., Lawrence, M. S., Carter, S. L., Sivachenko, A., Jaffe, D., Sougnez, C., ... & Getz, G. (2013). Sensitive detection of somatic point mutations in impure and heterogeneous cancer samples. Nature biotechnology, 31(3), 213-219.
 
+Cingolani, P., Platts, A., Wang, L. L., Coon, M., Nguyen, T., Wang, L., ... & Ruden, D. M. (2012a). A program for annotating and predicting the effects of single nucleotide polymorphisms, SnpEff: SNPs in the genome of Drosophila melanogaster strain w1118; iso-2; iso-3. Fly, 6(2), 80-92.
+
+Cingolani, P., Patel, V. M., Coon, M., Nguyen, T., Land, S. J., Ruden, D. M., & Lu, X. (2012b). Using Drosophila melanogaster as a model for genotoxic chemical mutational studies with a new program, SnpSift. Toxicogenomics in non-mammalian species, 3, 35.
+
+Forbes, S. A., Beare, D., Gunasekaran, P., Leung, K., Bindal, N., Boutselakis, H., ... & Kok, C. Y. (2014). COSMIC: exploring the world's knowledge of somatic mutations in human cancer. Nucleic acids research, 43(D1), D805-D811.
+
 Gerstung, M., Beisel, C., Rechsteiner, M., Wild, P., Schraml, P., Moch, H., & Beerenwinkel, N. (2012). Reliable detection of subclonal single-nucleotide variants in tumour cell populations. Nature communications, 3, 811.
 
 Koboldt, D. C., Zhang, Q., Larson, D. E., Shen, D., McLellan, M. D., Lin, L., ... & Wilson, R. K. (2012). VarScan 2: somatic mutation and copy number alteration discovery in cancer by exome sequencing. Genome research, 22(3), 568-576.
 
+Lai, Z., Markovets, A., Ahdesmaki, M., Chapman, B., Hofmann, O., McEwen, R., ... & Dry, J. R. (2016). VarDict: a novel and versatile variant caller for next-generation sequencing in cancer research. Nucleic acids research, 44(11), e108-e108.
+
 Langmead, B., & Salzberg, S. L. (2012). Fast gapped-read alignment with Bowtie 2. Nature methods, 9(4), 357-359.
 
-Lai, Z., Markovets, A., Ahdesmaki, M., Chapman, B., Hofmann, O., McEwen, R., ... & Dry, J. R. (2016). VarDict: a novel and versatile variant caller for next-generation sequencing in cancer research. Nucleic acids research, 44(11), e108-e108.
+Landrum, M. J., Lee, J. M., Riley, G. R., Jang, W., Rubinstein, W. S., Church, D. M., & Maglott, D. R. (2013). ClinVar: public archive of relationships among sequence variation and human phenotype. Nucleic acids research, 42(D1), D980-D985.
 
 Larson, D. E., Harris, C. C., Chen, K., Koboldt, D. C., Abbott, T. E., Dooling, D. J., ... & Ding, L. (2011). SomaticSniper: identification of somatic point mutations in whole genome sequencing data. Bioinformatics, 28(3), 311-317.
 
@@ -76,6 +89,8 @@ Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., ... & Durb
 
 Li, R., Li, Y., Kristiansen, K., & Wang, J. (2008). SOAP: short oligonucleotide alignment program. Bioinformatics, 24(5), 713-714.
 
+Liu, X., Jian, X., & Boerwinkle, E. (2011). dbNSFP: a lightweight database of human nonsynonymous SNPs and their functional predictions. Human mutation, 32(8), 894-899.
+
 McKenna, A., Hanna, M., Banks, E., Sivachenko, A., Cibulskis, K., Kernytsky,
 A., ... & DePristo, M. A. (2010). The Genome Analysis Toolkit: a MapReduce
 framework for analyzing next-generation DNA sequencing data. Genome research,
@@ -86,6 +101,10 @@ Roth, A., Ding, J., Morin, R., Crisan, A., Ha, G., Giuliany, R., ... & Marra, M.
 Saunders, C. T., Wong, W. S., Swamy, S., Becq, J., Murray, L. J., & Cheetham,
 R. K. (2012). Strelka: accurate somatic small-variant calling from sequenced
 tumor–normal sample pairs. Bioinformatics, 28(14), 1811-1817.
+
+Sherry, S. T., Ward, M., & Sirotkin, K. (1999). dbSNP—database for single nucleotide polymorphisms and other classes of minor genetic variation. Genome research, 9(8), 677-679.
+
+Sherry, S. T., Ward, M. H., Kholodov, M., Baker, J., Phan, L., Smigielski, E. M., & Sirotkin, K. (2001). dbSNP: the NCBI database of genetic variation. Nucleic acids research, 29(1), 308-311.
 
 Siragusa E. (2015): Approximate string matching for high-throughput sequencing, http://www.diss.fu-berlin.de/diss/receive/FUDISS_thesis_000000099827
 
