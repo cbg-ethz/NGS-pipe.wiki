@@ -46,7 +46,10 @@ This section describes the rule that can be used to call single nucleotide varia
 In order to use the strength of several SNV caller there exist different methods to combine their results. In the following we state the ones available via NGS-pipe
 * **rule gatk_variant_combine**: This rule uses GATK's (McKenna, 2010) CombineVariants to combine the output of different SNV callers. The user can, for example, define the number of callers which are required to have identified a variant in order to report it.
 * **SomaticSeq**: SomatiqSeq is a variant caller that uses several other variant callers as input. It that uses a machine learning approach to best combine the input variant caller results. In NGS-pipe we implemented SomaticSeq version 2.0.1 using several rules that can be found in [somatiq_sec_snake.py](https://github.com/cbg-ethz/NGS-pipe/blob/develop/snake/common/variants/somatic_seq_snake.py).
-* **rule rank_combine_variants**: This tool combines the result of different SNV callers using rank information. In order to do so, the correlation between the different used variant callers is computed and a list re-rank variantsid compiled. The idea is that variants identified by several callers with different underlying models get higher rank in the final output file. 
+* **rule rank_combine_variants**: This tool combines the result of different SNV callers using rank information. In order to do so, the correlation between the different used variant callers is computed and a list re-rank variantsid compiled. The idea is that variants identified by several callers with different underlying models get higher rank in the final output file. The tool can be downloaded here: [rank_combination.R](https://github.com/cbg-ethz/WES_Cancer_Sim/blob/master/rank-combination_pipeline/rank_combination.R)
+
+## Annotation
+There are several approaches to annotate the results of mutation call
 
 # References
 Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer
