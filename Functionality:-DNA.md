@@ -1,6 +1,10 @@
 Here we describe the functionality included in NGS-pipe to analyse DNA experiments. The figure depicted below provides an schematic overview of the general categories we used to cluster the rules provided in NGS-pipe.
 
+<h1 align="center">
 [[images/pipe_step_by_step_overview.png]]
+<\h1>
+
+For each rule we give a short description if its functionality deviates from the cluster description. 
 
 # Adapter removal and quality trimming
 Sometimes the raw sequences contain adapters which need to be removed in order to avoid false positive calls in the analysis. Further, often it is desirable to remove bad quality bases from the raw sequencing files. In order to do so there are two rules available:
@@ -32,7 +36,17 @@ This section describes the rule that can be used to call single nucleotide varia
 * **rule gatk_mutect_2**: MuTect2 (published 2016 as part of GATK (McKenna, 2010))
 * **rule mutect_1**: MuTect (Cibulskis, 2013)
 * **rule varscan_somatic**: VarScan2 (Koboldt, 2012)
-* **rule strelka**: (Saunders, 2012)
+* **rule strelka**: Strelka (Saunders, 2012)
+* **rule somatic_sniper**: SomaticSniper (Larson, 2011)
+* **rule joint_SNVMix_2_TRAIN, joint_SNVMix_2_CLASSIFY**: JointSNVMix, (Roth, 2012)
+* **rule vardict**: VarDict (Lai, 2016)
+* **rule deepSNV**: deepSNV (Gerstung, 2012) - here we provide an additional R script in the scripts folder which is invoked by the rule deepSNV
+
+## SNV caller combination
+In order to use the strength of several SNV caller there exist different methods to combine their results. In the following we state the ones available via NGS-pipe
+* **rule gatk_variant_combine**: This rule uses GATK's (McKenna, 2010) CombineVariants to combine the output of different SNV callers. The user can, for example, define the number of callers which are required to have identified a variant in order to report it.
+* **SomaticSeq**: SomatiqSeq is a variant caller that uses several other variant callers as input. It that uses a machine learning approach to best combine the input variant caller results. In NGS-pipe we implemented SomaticSeq version 2.0.1 using several rules that can be found in [somatiq_sec_snake.py](https://github.com/cbg-ethz/NGS-pipe/blob/develop/snake/common/variants/somatic_seq_snake.py).
+* **rule rank_combine_variants**: This tool combines the result of different SNV callers using rank information. In order to do so, the correlation between the different used variant callers is computed and a list re-rank variantsid compiled. The idea is that variants identified by several callers with different underlying models get higher rank in the final output file. 
 
 # References
 Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer
@@ -40,9 +54,15 @@ for Illumina sequence data. Bioinformatics, 30(4), 2114-2120.
 
 Cibulskis, K., Lawrence, M. S., Carter, S. L., Sivachenko, A., Jaffe, D., Sougnez, C., ... & Getz, G. (2013). Sensitive detection of somatic point mutations in impure and heterogeneous cancer samples. Nature biotechnology, 31(3), 213-219.
 
+Gerstung, M., Beisel, C., Rechsteiner, M., Wild, P., Schraml, P., Moch, H., & Beerenwinkel, N. (2012). Reliable detection of subclonal single-nucleotide variants in tumour cell populations. Nature communications, 3, 811.
+
 Koboldt, D. C., Zhang, Q., Larson, D. E., Shen, D., McLellan, M. D., Lin, L., ... & Wilson, R. K. (2012). VarScan 2: somatic mutation and copy number alteration discovery in cancer by exome sequencing. Genome research, 22(3), 568-576.
 
 Langmead, B., & Salzberg, S. L. (2012). Fast gapped-read alignment with Bowtie 2. Nature methods, 9(4), 357-359.
+
+Lai, Z., Markovets, A., Ahdesmaki, M., Chapman, B., Hofmann, O., McEwen, R., ... & Dry, J. R. (2016). VarDict: a novel and versatile variant caller for next-generation sequencing in cancer research. Nucleic acids research, 44(11), e108-e108.
+
+Larson, D. E., Harris, C. C., Chen, K., Koboldt, D. C., Abbott, T. E., Dooling, D. J., ... & Ding, L. (2011). SomaticSniper: identification of somatic point mutations in whole genome sequencing data. Bioinformatics, 28(3), 311-317.
 
 Li, H. (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. arXiv preprint arXiv:1303.3997.
 
@@ -57,6 +77,8 @@ McKenna, A., Hanna, M., Banks, E., Sivachenko, A., Cibulskis, K., Kernytsky,
 A., ... & DePristo, M. A. (2010). The Genome Analysis Toolkit: a MapReduce
 framework for analyzing next-generation DNA sequencing data. Genome research,
 20(9), 1297-1303.
+
+Roth, A., Ding, J., Morin, R., Crisan, A., Ha, G., Giuliany, R., ... & Marra, M. A. (2012). JointSNVMix: a probabilistic model for accurate detection of somatic mutations in normal/tumour paired next-generation sequencing data. Bioinformatics, 28(7), 907-913.
 
 Saunders, C. T., Wong, W. S., Swamy, S., Becq, J., Murray, L. J., & Cheetham,
 R. K. (2012). Strelka: accurate somatic small-variant calling from sequenced
