@@ -1,7 +1,11 @@
 NGS-pipe provides pre-configured workflows for WGS, WES and RNA analysis. In the following we will describe them in detail, including the tools used and the reasons why they are used.
 
 # WES analysis
-The goal of this workflow is to obtain the somatic single nucleotide variants as well as copy number changes. In order to do so, several tools are used. An overview is provided in Figure 1. 
+The goal of this workflow is to obtain the somatic single nucleotide variants as well as copy number changes. In order to do so, several tools are used. An overview is provided in the following figure. 
+
+<h1 align="center">
+[[images/wes.png]]
+<\h1>
 
 In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. Afterwards the reads are mapper using BWA (Li, 2009_a, 2013) mem. BWA is widely used and recommended by the GATK [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The mapped reads are then sorted und possible mate pair artifacts resoved using [picard tools](http://broadinstitute.github.io/picard). Then the reads of one sample are merged and secondary alignments removed using [picard tools](http://broadinstitute.github.io/picard) and SAMtools (Li 2009b). This step is followed by removing PCR duplicates with [picard tools](http://broadinstitute.github.io/picard). Realignment around indels and base-recalibration are then performed using GATK (McKenna, 2010). This is in accordance with the [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The resulting BAM files are then processed with Mutect2 (part of GATK (McKenna, 2010)), VarScan (Koboldt) and Strelka (Saunders, 2012) and their result combined with GATK's variant combine tool. We chose this approach in order to make use of the strength of different variant callers. At the same time we require that a mutation is identified by at least two callers to be very specific. The last step is then constituted by annotating the result mutations with SnpSift (Cingolani, 2012b) and SnpEff (Cingolani, 2012a) using dbSNP (Sherry, 1999, 2001) and cosmic (Forbes, 2014).
 
