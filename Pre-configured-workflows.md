@@ -9,6 +9,17 @@ The goal of this workflow is to obtain the somatic single nucleotide variants as
 
 In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. Afterwards the reads are mapper using BWA (Li, 2009_a, 2013) mem. BWA is widely used and recommended by the GATK [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The mapped reads are then sorted und possible mate pair artifacts resoved using [picard tools](http://broadinstitute.github.io/picard). Then the reads of one sample are merged and secondary alignments removed using [picard tools](http://broadinstitute.github.io/picard) and SAMtools (Li 2009b). This step is followed by removing PCR duplicates with [picard tools](http://broadinstitute.github.io/picard). Realignment around indels and base-recalibration are then performed using GATK (McKenna, 2010). This is in accordance with the [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The resulting BAM files are then processed with Mutect2 (part of GATK (McKenna, 2010)), VarScan (Koboldt) and Strelka (Saunders, 2012) and their result combined with GATK's variant combine tool. We chose this approach in order to make use of the strength of different variant callers. At the same time we require that a mutation is identified by at least two callers to be very specific. The last step is then constituted by annotating the result mutations with SnpSift (Cingolani, 2012b) and SnpEff (Cingolani, 2012a) using dbSNP (Sherry, 1999, 2001) and cosmic (Forbes, 2014).
 
+# WGS analysis
+In contrast to the WES workflow, with the goal to identify somatic mutations, also with low frequency, the goal of this workflow is to obtain the copy number changes between a test sample and a control sample. For WGS data sets the coverage is usually much lower than for WES data sets, such that somatic mutation calling is often not possible. However, one can use the WES workflow on WGS data by simply providing a regions file covering the whole genome. Here we no describe the workflow for copy number change identification on WGS data. 
+
+<h1 align="center">
+[[images/wgs.png]]
+<\h1>
+
+In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. Afterwards the reads are mapper using BWA (Li, 2009_a, 2013) mem. BWA is widely used and recommended by the GATK [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The mapped reads are then sorted und possible mate pair artifacts resoved using [picard tools](http://broadinstitute.github.io/picard). Then the reads of one sample are merged and secondary alignments removed using [picard tools](http://broadinstitute.github.io/picard) and SAMtools (Li 2009b). This step is followed by removing PCR duplicates with [picard tools](http://broadinstitute.github.io/picard). We then use VarScan2 (Koboldt, 2012) to call copy number changes and annotate them using bedtools (Quinlan, 2010). 
+
+Note that we usually use BicSeq2 (Xi, 2016) instead/addition to VarScan2. However, since BicSeq2 is not available via bioconda we make use of varscan in the pre-configured workflow.
+
 # References
 Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(4), 2114-2120.
 
@@ -33,3 +44,7 @@ Saunders, C. T., Wong, W. S., Swamy, S., Becq, J., Murray, L. J., & Cheetham, R.
 Sherry, S. T., Ward, M., & Sirotkin, K. (1999). dbSNP—database for single nucleotide polymorphisms and other classes of minor genetic variation. Genome research, 9(8), 677-679.
 
 Sherry, S. T., Ward, M. H., Kholodov, M., Baker, J., Phan, L., Smigielski, E. M., & Sirotkin, K. (2001). dbSNP: the NCBI database of genetic variation. Nucleic acids research, 29(1), 308-311.
+
+Quinlan, A. R., & Hall, I. M. (2010). BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics, 26(6), 841-842.
+
+Xi, R., Lee, S., Xia, Y., Kim, T. M., & Park, P. J. (2016). Copy number analysis of whole-genome data using BIC-seq2 and its application to detection of cancer susceptibility variants. Nucleic acids research, 44(13), 6274-6286.
