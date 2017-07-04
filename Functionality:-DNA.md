@@ -48,13 +48,19 @@ In order to use the strength of several SNV caller there exist different methods
 * **SomaticSeq**: SomatiqSeq is a variant caller that uses several other variant callers as input. It that uses a machine learning approach to best combine the input variant caller results. In NGS-pipe we implemented SomaticSeq version 2.0.1 using several rules that can be found in [somatiq_sec_snake.py](https://github.com/cbg-ethz/NGS-pipe/blob/develop/snake/common/variants/somatic_seq_snake.py). 
 * **rule rank_combine_variants**: This tool combines the result of different SNV callers using rank information. In order to do so, the correlation between the different used variant callers is computed and a list re-rank variants compiled. The idea is that variants identified by several callers with different underlying models get higher rank in the final output file. The tool can be downloaded here: [rank_combination.R](https://github.com/cbg-ethz/WES_Cancer_Sim/blob/master/rank-combination_pipeline/rank_combination.R)
 
+## Copy number change estimation
+In addition to mutation affecting short stretches of the genome there are copy number events where whole genomic segments are amplified or deleted. NGS-pipe offers several rules to detect these events.
+* **rule bicseq2_\***: This set of rule implements the usage of BicSeq2 (Xi, 2016) (WGS only)
+* **rule varscan_copy_number, varscan_copy_caller**: These rules implement the copynumber change estimation using VarScan2 (Koboldt, 2012) 
+* **rule facets**: FACETS (Shen, 2016)
+
 ## Annotation
 There are several approaches to annotate the results of mutation call to link them to databases or some measure of impact. IN NGS-pipe we provide the following rules to do so:
 * **rule snpEff_annotation**: SnpEff (Cingolani, 2012a)
-* **rule snpSift_dbSNP_Annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in dbSNP (Sherry, 1999, 2001)  
-* **rule snpSift_COSMIC_annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in COSMIC (Forbes, 2014)  
-* **rule snpSift_clinVar_annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in ClinVar (Landrum, 2013)  
-* **rule snpSift_dbNSFP_annotation**: Using SnpSift (Cingolani, 2012a) to annotate variants present in dbNSF (Liu, 2011)  
+* **rule snpSift_dbSNP_Annotation**: Using SnpSift (Cingolani, 2012a) to annotate the variants obtained from the mutation caller present in dbSNP (Sherry, 1999, 2001)  
+* **rule snpSift_COSMIC_annotation**: Using SnpSift (Cingolani, 2012a) to annotate the variants obtained from the mutation caller present in COSMIC (Forbes, 2014)  
+* **rule snpSift_clinVar_annotation**: Using SnpSift (Cingolani, 2012a) to annotate the variants obtained from the mutation caller present in ClinVar (Landrum, 2013)  
+* **rule snpSift_dbNSFP_annotation**: Using SnpSift (Cingolani, 2012a) to annotate the variants obtained from the mutation caller present in dbNSF (Liu, 2011)
 
 ## Quality checking
 There are many different possibilities to check the quality of an NGS experiment. Here we list the rules that can be used to create quality statistics:
@@ -113,6 +119,8 @@ Saunders, C. T., Wong, W. S., Swamy, S., Becq, J., Murray, L. J., & Cheetham,
 R. K. (2012). Strelka: accurate somatic small-variant calling from sequenced
 tumor–normal sample pairs. Bioinformatics, 28(14), 1811-1817.
 
+Shen, R., & Seshan, V. E. (2016). FACETS: allele-specific copy number and clonal heterogeneity analysis tool for high-throughput DNA sequencing. Nucleic acids research, 44(16), e131-e131.
+
 Sherry, S. T., Ward, M., & Sirotkin, K. (1999). dbSNP—database for single nucleotide polymorphisms and other classes of minor genetic variation. Genome research, 9(8), 677-679.
 
 Sherry, S. T., Ward, M. H., Kholodov, M., Baker, J., Phan, L., Smigielski, E. M., & Sirotkin, K. (2001). dbSNP: the NCBI database of genetic variation. Nucleic acids research, 29(1), 308-311.
@@ -121,5 +129,5 @@ Siragusa E. (2015): Approximate string matching for high-throughput sequencing, 
 
 Sturm, M., Schroeder, C., & Bauer, P. (2016). SeqPurge: highly-sensitive adapter trimming for paired-end NGS data. BMC bioinformatics, 17(1), 208.
 
-
+Xi, R., Lee, S., Xia, Y., Kim, T. M., & Park, P. J. (2016). Copy number analysis of whole-genome data using BIC-seq2 and its application to detection of cancer susceptibility variants. Nucleic acids research, 44(13), 6274-6286.
 
