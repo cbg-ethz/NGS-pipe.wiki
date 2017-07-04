@@ -1,3 +1,31 @@
-NGS-pipe provides pre-configured workflows for WGS, WES and RNA analysis. In the following we will describe them in detail, including the tools used and the reason why they are used.
+NGS-pipe provides pre-configured workflows for WGS, WES and RNA analysis. In the following we will describe them in detail, including the tools used and the reasons why they are used.
 
 # WES analysis
+The goal of this workflow is to obtain the somatic single nucleotide variants as well as copy number changes. In order to do so, several tools are used. An overview is provided in Figure 1. 
+
+In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. Afterwards the reads are mapper using BWA (Li, 2009_a, 2013) mem. BWA is widely used and recommended by the GATK [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The mapped reads are then sorted und possible mate pair artifacts resoved using [picard tools](http://broadinstitute.github.io/picard). Then the reads of one sample are merged and secondary alignments removed using [picard tools](http://broadinstitute.github.io/picard) and SAMtools (Li 2009b). This step is followed by removing PCR duplicates with [picard tools](http://broadinstitute.github.io/picard). Realignment around indels and base-recalibration are then performed using GATK (McKenna, 2010). This is in accordance with the [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The resulting BAM files are then processed with Mutect2 (part of GATK (McKenna, 2010)), VarScan (Koboldt) and Strelka (Saunders, 2012) and their result combined with GATK's variant combine tool. We chose this approach in order to make use of the strength of different variant callers. At the same time we require that a mutation is identified by at least two callers to be very specific. The last step is then constituted by annotating the result mutations with SnpSift (Cingolani, 2012b) and SnpEff (Cingolani, 2012a) using dbSNP (Sherry, 1999, 2001) and cosmic (Forbes, 2014).
+
+#References
+Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(4), 2114-2120.
+
+Cingolani, P., Platts, A., Wang, L. L., Coon, M., Nguyen, T., Wang, L., ... & Ruden, D. M. (2012a). A program for annotating and predicting the effects of single nucleotide polymorphisms, SnpEff: SNPs in the genome of Drosophila melanogaster strain w1118; iso-2; iso-3. Fly, 6(2), 80-92.
+
+Cingolani, P., Patel, V. M., Coon, M., Nguyen, T., Land, S. J., Ruden, D. M., & Lu, X. (2012b). Using Drosophila melanogaster as a model for genotoxic chemical mutational studies with a new program, SnpSift. Toxicogenomics in non-mammalian species, 3, 35.
+
+Forbes, S. A., Beare, D., Gunasekaran, P., Leung, K., Bindal, N., Boutselakis, H., ... & Kok, C. Y. (2014). COSMIC: exploring the world's knowledge of somatic mutations in human cancer. Nucleic acids research, 43(D1), D805-D811.
+
+Koboldt, D. C., Zhang, Q., Larson, D. E., Shen, D., McLellan, M. D., Lin, L., ... & Wilson, R. K. (2012). VarScan 2: somatic mutation and copy number alteration discovery in cancer by exome sequencing. Genome research, 22(3), 568-576.
+
+Li H. and Durbin R. (2009_a). Fast and accurate short read alignment with Burrows-Wheeler Transform. Bioinformatics, 25(14), 1754-1760.
+
+Li, H. (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. arXiv preprint arXiv:1303.3997.
+
+Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., ... & Durbin, R. (2009_b). The sequence alignment/map format and SAMtools. Bioinformatics, 25(16), 2078-2079.
+
+McKenna, A., Hanna, M., Banks, E., Sivachenko, A., Cibulskis, K., Kernytsky, A., ... & DePristo, M. A. (2010). The Genome Analysis Toolkit: a MapReduce framework for analyzing next-generation DNA sequencing data. Genome research, 20(9), 1297-1303.
+
+Saunders, C. T., Wong, W. S., Swamy, S., Becq, J., Murray, L. J., & Cheetham, R. K. (2012). Strelka: accurate somatic small-variant calling from sequenced tumor–normal sample pairs. Bioinformatics, 28(14), 1811-1817.
+
+Sherry, S. T., Ward, M., & Sirotkin, K. (1999). dbSNP—database for single nucleotide polymorphisms and other classes of minor genetic variation. Genome research, 9(8), 677-679.
+
+Sherry, S. T., Ward, M. H., Kholodov, M., Baker, J., Phan, L., Smigielski, E. M., & Sirotkin, K. (2001). dbSNP: the NCBI database of genetic variation. Nucleic acids research, 29(1), 308-311.
