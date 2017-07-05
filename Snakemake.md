@@ -1,6 +1,6 @@
 # The backbone: Snakemake
 
-NGS-Pipe uses Snakemake (Koster, 2012), a workflow management system written in
+NGS-Pipe uses [Snakemake](https://snakemake.readthedocs.io/en/stable/) (Koster, 2012), a workflow management system written in
 Python (https://www.python.org/). In combination with a modular backbone, where
 the execution of each analysis step is controlled via a so called *rule*,
 NGS-Pipe is a flexible, easily extendible, and highly configurable NGS analysis
@@ -9,6 +9,8 @@ used by the different rules and do not have to change the actual implementation
 of the rule. Following the same logic, users can easily include or exclude
 complete analysis steps in order to adapt the pre-configured defaults to the
 specific needs of their own experiment.
+
+In the following we will provide a very basic introduction towards the usage of Snakemake in the context of NGS-pipe. There is a basic example at the end of this section which can be adapted to generate custom workflows. For a deeper dive into Snakemake we refer to the [snakemake documentation](http://snakemake.readthedocs.io/en/stable/).
 
 ## Rules
 Each step of the pipeline is executed via a rule that requires a specified
@@ -47,7 +49,7 @@ rule mpileup:
 ```
 
 Of course in the example above the files are hardcoded. In order to keep the
-pipeline as generic as possible, snakemakes wildcards as well as well defined
+pipeline as generic as possible, Snakemakes wildcards as well as well defined
 in- and output directories or file extensions are used for the rules.
 
 ```python
@@ -113,7 +115,7 @@ rule SRA051153:
         VARSCANSOMATICOUT + 'PCL-026_vs_PCL-026_CTRL.indel.vcf'
 ```
 Here some files from the Sequence Read Archive are analysed using VarScan2.
-Note that by including the predefined exome workflow snakemake first maps the
+Note that by including the predefined exome workflow Snakemake first maps the
 reads, then sorts them,, merges them, removes secondary alignments, marks
 duplicates and lastly removes them before creating the mpileup file before
 invoking VarScan2.
