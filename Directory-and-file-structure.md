@@ -32,7 +32,7 @@ paired-end mode and one *.tsv* file for each fastq file in single-end mode. The
 ### TSV files
 ```
 RUN_NAME_FOLDER # sample
-LANE_NUMBER     # lane the reads of the fastq file 
+LANE_NUMBER     # the lane that the reads of the fastq file were sequenced on
 SAMPLE_CODE     # the library used for the reads
 SAMPLE_TYPE     # the technique used to generate the reads, e.g. ILLUMINA
 ```
@@ -59,7 +59,7 @@ which is used in the
 [wes example](https://github.com/cbg-ethz/NGS-pipe/blob/master/examples/wes/prepare_data.snake) to rearrange the fastq files downloaded from the SRA repository.
 
 ## Sample mapping file
-This file contains necessary information about the samples. For instance, which sample belong together in the test-control setting. The file contains four columns:
+This file contains necessary information about the samples. For instance, which samples belong together in the test-control setting. The file contains four columns:
 - 1. column: experiment id
 - 2. column: sample id
 - 3. column: sample type: possible values are *T* for tumor and *N* for normal
