@@ -50,7 +50,7 @@ In order to use the strength of several SNV callers, there exist different metho
 
 ## Copy number change estimation
 In addition to mutations affecting short stretches of the genome, there are copy number events where whole genomic segments are amplified or deleted. NGS-pipe offers several rules to detect these events.
-* **rule bicseq2_\***: This set of rule implements the usage of BicSeq2 (Xi, 2016) (WGS only)
+* **rule bicseq2_\***: This set of rules implements the usage of BicSeq2 (Xi, 2016) (WGS only)
 * **rule varscan_copy_number, varscan_copy_caller**: These rules implement the copynumber change estimation using VarScan2 (Koboldt, 2012) 
 * **rule facets**: FACETS (Shen, 2016)
 
