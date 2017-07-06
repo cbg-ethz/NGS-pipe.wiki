@@ -3,7 +3,7 @@ Here we describe the functionality included in NGS-pipe to analyse RNASeq experi
 [[images/pipe_step_by_step_overview.png]]
 
 # Adapter removal and quality trimming
-The quality of raw sequencing data is usually biased by two main factors. Firstly, towards the end of sequences the quality drops and secondly, short fragments leads to reading into adapter sequences. We remove adapter sequences and remove low quality bases from our data with Trimmomatic using the following rules:
+The quality of raw sequencing data is usually biased by two main factors. First, the quality drops towards the end of sequences and second, since the fragments are usually short, it may happen that parts of the adapter sequences are in the reads. We remove adapter sequences and remove low quality bases from our data with Trimmomatic using the following rules:
 
 * **rule trimmomatic_paired**: Trimmomatic (Bolger 2014)
 * **rule trimmomatic_single**: Trimmomatic (Bolger 2014)
