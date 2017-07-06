@@ -19,7 +19,7 @@ The raw sequencing files need to be mapped to a reference sequence in order to d
 * **rule soap_paired, soap2sam**: Soap (Li, 2008)
 
 # Sam/Bam file processing
-After the sequencing reads are aligned against the corresponding reference sequence many different post processing utilities working on the SAM/BAM files are available. Here we introduce the once integrated into NGS-pipe (in the order they would be applied).
+After the sequenced reads are aligned against the corresponding reference sequence, many different post processing utilities working on the SAM/BAM files are available. Here we introduce the ones integrated into NGS-pipe (in the order they would be applied).
 * **rule samtools_create_index**: This rule creates in index of a BAM file using SAMtools (Li, 2009_b)
 * **rule picards_fix_mate_pair_and_sort**: This rule sorts a BAM file according to coordinate and fixes wrong mate pair information using Picard tools (http://broadinstitute.github.io/picard).
 * **rule picard_merge_bams**: There are often multiple sequencing files for a single sample which mapped independently and need to be merged. NGS-pipe offers this functionality using Picard tools (http://broadinstitute.github.io/picard).
