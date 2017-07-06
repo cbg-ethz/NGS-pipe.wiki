@@ -20,18 +20,18 @@ The raw sequencing files need to be mapped to a reference sequence in order to d
 
 # Sam/Bam file processing
 After the sequenced reads are aligned against the corresponding reference sequence, many different post processing utilities working on the SAM/BAM files are available. Here we introduce the ones integrated into NGS-pipe (in the order they would be applied).
-* **rule samtools_create_index**: This rule creates in index of a BAM file using SAMtools (Li, 2009_b)
+* **rule samtools_create_index**: This rule creates an index of a BAM file using SAMtools (Li, 2009_b)
 * **rule picards_fix_mate_pair_and_sort**: This rule sorts a BAM file according to coordinate and fixes wrong mate pair information using Picard tools (http://broadinstitute.github.io/picard).
 * **rule picard_merge_bams**: There are often multiple sequencing files for a single sample which mapped independently and need to be merged. NGS-pipe offers this functionality using Picard tools (http://broadinstitute.github.io/picard).
-* **rule samtools_remove_secondary_alignments**: Some read mappers and custom script do not handle secondary read alignments properly, therefore, the user can delete them from the BAM file. This rule uses SAMtools (Li, 2009_b) view command to achieve this goal.
-* **rule picards_mark_PCR_duplicates**: This rule uses Picard tools (http://broadinstitute.github.io/picard) to find end mark likely PCR duplicates. PCR duplicates are reads that originate from the same biological sequence template and can bias the analysis.
-* **rule samtools_remove_PCR_duplicates**: If a BAM file contains marked PCR duplicates this rule can be used to delete them. In order to do so the SAMtools (Li, 2009_b) view command is used.
-* **rule gatk_reassign_one_mapping_quality_filter**: This rule manipulates the mapping qualities of a BAM file using GATK (McKenna, 2010) functionality. This can be necessary, for example, to override the mapping quality of 256 used by Bowtie2 (Langmead and Salzberg, 2014) as the best mapping quality. The official SAM/BAM specification reserve a mapping quality of 256 to indicate that there is no mapping quality for the read.
-* **rule gatk_realign_target_creation, gatk_realign_indels**: Because the read mappers make use of heuristics their alignments are often not optimal. This is especially true for sites harbouring indels. Therefore, it can be very useful to perform a realignment around this sites. In NGS-pipe this is achieved using GATK (McKenna, 2010) functionality.
-* **rule gatk_first_pass_create_recalibration_table, gatk_base_recalibration**: Since the sequencer exhibit systematic biases in many cases, the user can use GATK (McKenna, 2010) functionality to re-assign the base qualities of the reads using a machine learning approach.
+* **rule samtools_remove_secondary_alignments**: Some read mappers and custom scripts do not handle secondary read alignments properly, therefore, the user can delete them from the BAM file. This rule uses the SAMtools (Li, 2009_b) view command to achieve this goal.
+* **rule picards_mark_PCR_duplicates**: This rule uses Picard tools (http://broadinstitute.github.io/picard) to find and mark likely PCR duplicates. PCR duplicates are reads that originate from the same biological sequence template and can bias the analysis.
+* **rule samtools_remove_PCR_duplicates**: If a BAM file contains marked PCR duplicates this rule can be used to delete them. In order to do so, the SAMtools (Li, 2009_b) view command is used.
+* **rule gatk_reassign_one_mapping_quality_filter**: This rule manipulates the mapping qualities of a BAM file using the GATK (McKenna, 2010) functionality. This can be necessary, for example, to override the mapping quality of 256 used by Bowtie2 (Langmead and Salzberg, 2014) as the best mapping quality. The official SAM/BAM specification reserve a mapping quality of 256 to indicate that there is no mapping quality for the read.
+* **rule gatk_realign_target_creation, gatk_realign_indels**: Because the read mappers make use of heuristics, their alignments are often not optimal. This is especially true for sites harbouring indels. Therefore, it can be very useful to perform a realignment around these sites. In NGS-pipe, this is achieved using the GATK (McKenna, 2010) functionality.
+* **rule gatk_first_pass_create_recalibration_table, gatk_base_recalibration**: Since the sequencers exhibit systematic biases in many cases, the user can use the GATK (McKenna, 2010) functionality to re-assign the base qualities of the reads using a machine learning approach.
 
 # Single nucleotide variant calling
-This section describes the rule that can be used to call single nucleotide variants (SNV) and single nucleotide polymorphisms. For the SNV calling most of the approaches process make use of statistical models that are used to test whether the frequency of a variant in a tumor and a control sample are significantly different. 
+This section describes the rule that can be used to call single nucleotide variants (SNV) and single nucleotide polymorphisms. For the SNV calling, most of the approaches make use of statistical models that are used to test whether the frequency of a variant in a tumor and a control sample are significantly different. 
 ## SNV callers
 * **rule gatk_mutect_2**: MuTect2 (published 2016 as part of GATK (McKenna, 2010))
 * **rule mutect_1**: MuTect (Cibulskis, 2013)
@@ -43,19 +43,19 @@ This section describes the rule that can be used to call single nucleotide varia
 * **rule deepSNV**: deepSNV (Gerstung, 2012) - here we provide an additional R script in the scripts folder which is invoked by the rule deepSNV
 
 ## SNV caller combination
-In order to use the strength of several SNV caller there exist different methods to combine their results. In the following we state the ones available via NGS-pipe
-* **rule gatk_variant_combine**: This rule uses GATK's (McKenna, 2010) CombineVariants to combine the output of different SNV callers. The user can, for example, define the number of callers which are required to have identified a variant in order to report it.
-* **SomaticSeq**: SomatiqSeq is a variant caller that uses several other variant callers as input. It that uses a machine learning approach to best combine the input variant caller results. In NGS-pipe we implemented SomaticSeq version 2.0.1 using several rules that can be found in [somatiq_sec_snake.py](https://github.com/cbg-ethz/NGS-pipe/blob/develop/snake/common/variants/somatic_seq_snake.py). 
-* **rule rank_combine_variants**: This tool combines the result of different SNV callers using rank information. In order to do so, the correlation between the different used variant callers is computed and a list re-rank variants compiled. The idea is that variants identified by several callers with different underlying models get higher rank in the final output file. The tool can be downloaded here: [rank_combination.R](https://github.com/cbg-ethz/WES_Cancer_Sim/blob/master/rank-combination_pipeline/rank_combination.R)
+In order to use the strength of several SNV callers, there exist different methods to combine their results. In the following we state the ones available via NGS-pipe
+* **rule gatk_variant_combine**: This rule uses GATK's (McKenna, 2010) CombineVariants to combine the output of different SNV callers. For instance, the user is able to define the number of callers which are required to have identified a variant in order to report it.
+* **SomaticSeq**: SomatiqSeq is a variant caller that uses several other variant callers as input. It uses a machine learning approach to best combine the input variant caller results. In NGS-pipe we implemented SomaticSeq version 2.0.1 using several rules that can be found in [somatiq_sec_snake.py](https://github.com/cbg-ethz/NGS-pipe/blob/develop/snake/common/variants/somatic_seq_snake.py). 
+* **rule rank_combine_variants**: This tool combines the results of different SNV callers using the rank information. In order to do so, the correlation between the different used variant callers is computed and a list of re-ranked variants is compiled. The idea is that variants identified by several callers with different underlying models get a higher rank in the final output file. The tool can be downloaded here: [rank_combination.R](https://github.com/cbg-ethz/WES_Cancer_Sim/blob/master/rank-combination_pipeline/rank_combination.R)
 
 ## Copy number change estimation
-In addition to mutation affecting short stretches of the genome there are copy number events where whole genomic segments are amplified or deleted. NGS-pipe offers several rules to detect these events.
+In addition to mutations affecting short stretches of the genome, there are copy number events where whole genomic segments are amplified or deleted. NGS-pipe offers several rules to detect these events.
 * **rule bicseq2_\***: This set of rule implements the usage of BicSeq2 (Xi, 2016) (WGS only)
 * **rule varscan_copy_number, varscan_copy_caller**: These rules implement the copynumber change estimation using VarScan2 (Koboldt, 2012) 
 * **rule facets**: FACETS (Shen, 2016)
 
 ## Annotation
-There are several approaches to annotate the results of mutation call to link them to databases or some measure of impact. IN NGS-pipe we provide the following rules to do so:
+There are several approaches to annotate the results of mutation calls to link them to databases or some measure of impact. IN NGS-pipe we provide the following rules to do so:
 * **rule snpEff_annotation**: SnpEff (Cingolani, 2012a)
 * **rule snpSift_dbSNP_Annotation**: Using SnpSift (Cingolani, 2012a) to annotate the variants obtained from the mutation caller present in dbSNP (Sherry, 1999, 2001)  
 * **rule snpSift_COSMIC_annotation**: Using SnpSift (Cingolani, 2012a) to annotate the variants obtained from the mutation caller present in COSMIC (Forbes, 2014)  
