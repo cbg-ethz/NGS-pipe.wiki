@@ -1,1 +1,18 @@
-Installation and Testing
+NGS-Pipe is a pipeline for the core analysis of DNA and RNA sequencing samples generated in the context of precision oncology. One of the main design goals is to provide an easy to use and robust toolkit for users with bioinformatic expertise. As any other pipeline, NGS-pipe relies on the underlying software that has to be installed before analysis can be performed. In this section we describe different options how to install the bioinformatic software needed for analysis as well as show how the pipeline can be executed with example data that we provide.
+
+# Installation
+
+
+The pipeline comprises a large number of software tools, spanning from aligners, to quality control tools to variant callers. We believe that there are currently 2 viable options to install/provide the tools on your environment.
+
+## Conda:
+[Conda](https://conda.io/docs/) is a package manager that automatically installs software and encapsulates it into an environment. Since a large number of bioinformatic software is available via the [bioconda] (https://bioconda.github.io/) channel that cover the majority of the tools needed in the NGS-pipe we provide conda scripts for DNA and RNA. We recommend the use of conda for the installation.
+## Manual installation:
+  Installation of tools by hand is also possible but also cumbersome. You will be in charge to find software in the correct version and install it on your own system. Snakemake will require to adjust the path in the config files.
+## Why not Docker?:
+  We have decided not to integrate our pipeline into docker. Docker is a neat tool to package your software and its dependencies into a simple container. But there are multiple flaws when it comes to executing Docker containers on a HPC environment, such as privilege escalation or performance. The flaws can be fixed e.g. by "translating" the container to Singularity. But in total, the overhead to make a Docker container HPC-ready is similar to the installation of tools by hand and bare metal.
+
+2. Conda Installation and Examples:
+  A large fraction of tools required by the NGS-Pipe is covered by conda and its bioconda channel. Installation of tools is performed by a single command and by that conda is a great choice to make NGS-Pipe installation as simple as possible.
+
+  RNA:
