@@ -72,7 +72,8 @@ All core tools required for the analysis of DNA sequencing experiments are provi
 
 
 ```
-#The DNA environment (environments/dna_environment.yaml)
+#The DNA environment (environments/dna_environment.yaml). 
+#The disabled dependencies are not needed for the example data and can be enabled when needed
 channels:
   - bioconda
   - conda-forge
@@ -88,39 +89,39 @@ dependencies:
   - varscan=2.4.2
   - qualimap=2.2
   - sra-tools=2.8.1
-  - bowtie2=2.3.2
-  - yara=0.9.6
-  - strelka=2.7.1
-  - snpeff=4.3
-  - snpsift=4.3
-  - freebayes=1.1.0
-  - somatic-sniper=1.0.5.0
-  - pindel=0.2.5b8
-  - bioconductor-deepsnv=1.20.0
-  - vardict-java=1.4.10
+  #- bowtie2=2.3.2
+  #- yara=0.9.6
+  #- strelka=2.7.1
+  #- snpeff=4.3
+  #- snpsift=4.3
+  #- freebayes=1.1.0
+  #- somatic-sniper=1.0.5.0
+  #- pindel=0.2.5b8
+  #- bioconductor-deepsnv=1.20.0
+  #- vardict-java=1.4.10
 ```
 
 ```sh
-#Install tools from rna-environment.yaml
-conda env create -n ngs-pipe-rna --file environments/rna_environment.yaml
+#Install tools from dna-environment.yaml
+conda env create -n ngs-pipe-dna --file environments/dna_environment.yaml
 
 #Activate environment
-source activate ngs-pipe-rna
+source activate ngs-pipe-dna
 ```
 After the environment is activated all tools are available via commandline and read to be executed in the pipeline.
 
-### Test Run of RNASeq Pipeline
+### Test Run of DNA Pipeline
 
 We provide data and a test script to get familiar with how to raw data has to be formatted and how to execute the pipeline. 
 
 ```sh
 #1. Go to examples folder:
-cd examples/rna
+cd examples/dna
 #2. Download test data: We provide an additional snakemake pipeline to 
 #   download test sequences, databases and adapter files:
 ./run_prepare_data_locally.sh
-# This will download 8 test data sets, the adapters, the human reference 
-# and build the STAR database index
-#3. Execute the RNASeq Pipeline:
+# This will download 6 test data sets, the adapters, regions file,
+# the human reference and build the STAR database index
+#3. Execute the DNA Pipeline:
 ./run_analysis_locally.sh
 ```
