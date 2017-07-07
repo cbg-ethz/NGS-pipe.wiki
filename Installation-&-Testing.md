@@ -129,3 +129,10 @@ cd examples/dna
 # --> Merge(Picard) --> Remove Secondary Alignments(Samtools) --> MarkDuplicates(Picard)
 # --> RemoveDuplicates(Samtools) --> SNV Calling (VarScan2)
 ```
+
+### Tools to be installed by hand
+| Tool        | Optional/Mandatory |
+| ------------- |:-------------:|
+| GATK     | right-aligned |
+| col 2 is      | centered      |
+| zebra stripes | are neat      |
