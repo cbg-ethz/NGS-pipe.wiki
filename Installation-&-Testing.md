@@ -55,9 +55,11 @@ We provide data and a test script to get familiar with how to raw data has to be
 ```sh
 #1. Go to examples folder:
 cd examples/rna
-#2. Download test data: We provide an additional snakemake pipeline to download test sequences, ::databases and adapter files:
+#2. Download test data: We provide an additional snakemake pipeline to 
+#   download test sequences, databases and adapter files:
 ./run_prepare_data_locally.sh
-# This will download 8 test data sets, the adapters, the human reference and build the STAR database index
+# This will download 8 test data sets, the adapters, the human reference 
+# and build the STAR database index
 
 
 ```
