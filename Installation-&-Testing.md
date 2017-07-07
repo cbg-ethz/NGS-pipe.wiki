@@ -62,6 +62,7 @@ cd examples/rna
 # and build the STAR database index
 #3. Execute the RNASeq Pipeline:
 ./run_analysis_locally.sh
+# This will execute: RAW-->Trimmomatic-->STAR-->FeatureCounts
 ```
 
 ##  DNA
@@ -112,7 +113,7 @@ After the environment is activated all tools are available via commandline and r
 
 ### Test Run of DNA Pipeline
 
-We provide data and a test script to get familiar with how to raw data has to be formatted and how to execute the pipeline. 
+We provide data and a test script to get familiar with how to raw data has to be formatted and how to execute the pipeline. However, this test script doesn't execute the full pipeline but only a subset due to limitations of tools installable by conda. The full pipeline can be executed once all required tools are installed. 
 
 ```sh
 #1. Go to examples folder:
@@ -124,4 +125,7 @@ cd examples/dna
 # the human reference and build the STAR database index
 #3. Execute the DNA Pipeline:
 ./run_analysis_locally.sh
+# This will execute: RAW --> QC(Trimmomatic) --> Mapping(BWA) --> Sort(Picard)
+# --> Merge(Picard) --> Remove Secondary Alignments(Samtools) --> MarkDuplicates(Picard)
+# --> RemoveDuplicates(Samtools) --> SNV Calling (VarScan2)
 ```
