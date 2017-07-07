@@ -63,3 +63,64 @@ cd examples/rna
 #3. Execute the RNASeq Pipeline:
 ./run_analysis_locally.sh
 ```
+
+##  DNA
+
+### Installation of Tools
+
+All core tools required for the analysis of DNA sequencing experiments are provided by conda. These tools will be installed via conda and the environment activated. However some tools are not provided by conda and need to be installed by hand (see list below).
+
+
+```
+#The DNA environment (environments/dna_environment.yaml)
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - snakemake=3.13.3
+  - fastqc=0.11.5
+  - samtools=1.4
+  - trimmomatic=0.36
+  - bwa=0.7.15
+  - picard=2.9.2
+  - gatk=3.5
+  - varscan=2.4.2
+  - qualimap=2.2
+  - sra-tools=2.8.1
+  - bowtie2=2.3.2
+  - yara=0.9.6
+  - strelka=2.7.1
+  - snpeff=4.3
+  - snpsift=4.3
+  - freebayes=1.1.0
+  - somatic-sniper=1.0.5.0
+  - pindel=0.2.5b8
+  - bioconductor-deepsnv=1.20.0
+  - vardict-java=1.4.10
+```
+
+```sh
+#Install tools from rna-environment.yaml
+conda env create -n ngs-pipe-rna --file environments/rna_environment.yaml
+
+#Activate environment
+source activate ngs-pipe-rna
+```
+After the environment is activated all tools are available via commandline and read to be executed in the pipeline.
+
+### Test Run of RNASeq Pipeline
+
+We provide data and a test script to get familiar with how to raw data has to be formatted and how to execute the pipeline. 
+
+```sh
+#1. Go to examples folder:
+cd examples/rna
+#2. Download test data: We provide an additional snakemake pipeline to 
+#   download test sequences, databases and adapter files:
+./run_prepare_data_locally.sh
+# This will download 8 test data sets, the adapters, the human reference 
+# and build the STAR database index
+#3. Execute the RNASeq Pipeline:
+./run_analysis_locally.sh
+```
