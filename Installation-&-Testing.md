@@ -131,8 +131,16 @@ cd examples/dna
 ```
 
 ### Tools to be installed by hand
-| Tool        | Optional/Mandatory |
-| ------------- |:-------------:|
-| GATK     | right-aligned |
-| col 2 is      | centered      |
-| zebra stripes | are neat      |
+| Tool        | Optional/Mandatory | Comment | Version|
+| ------------- |:-------------:|:------------:|:------------:|
+| [GATK](https://software.broadinstitute.org/gatk/download/)     | Mandatory | The jar needs to be registered by conda| 3.5|
+|[JointSNVMix](https://code.google.com/archive/p/joint-snv-mix/)|Optional||0.75|
+|[JointSNVMix2](https://code.google.com/archive/p/joint-snv-mix/)|Optional||current|
+|[Seqpurge](https://github.com/imgag/ngs-bits)|Optional||current|
+|[mutect](http://archive.broadinstitute.org/cancer/cga/mutect_download)|Optional||current|
+|[dindel](http://www.sanger.ac.uk/science/tools/dindel)|Optional||current|
+|[rankCombineVariants](https://github.com/cbg-ethz/WES_Cancer_Sim)|Optional||current|
+|[bicseq2](http://compbio.med.harvard.edu/BIC-seq/)|Optional||current|
+|[annovar](http://annovar.openbioinformatics.org/en/latest/)|Optional||current|
+|[facets](https://github.com/mskcc/facets)|Optional||current|
+|[somaticseq](https://github.com/bioinform/somaticseq)|Optional||v2.1.2|
