@@ -60,6 +60,6 @@ cd examples/rna
 ./run_prepare_data_locally.sh
 # This will download 8 test data sets, the adapters, the human reference 
 # and build the STAR database index
-
-
+#3. Execute the RNASeq Pipeline:
+./run_analysis_locally.sh
 ```
