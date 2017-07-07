@@ -6,7 +6,7 @@ NGS-Pipe is a pipeline for the core analysis of DNA and RNA sequencing samples g
 The pipeline comprises a large number of software tools, spanning from aligners, to quality control tools to variant callers. We believe that there are currently 2 viable options to install/provide the tools on your environment.
 
 ## Conda
-[Conda](https://conda.io/docs/) is a package manager that automatically installs software and encapsulates it into an environment. Since a large number of bioinformatic software is available via the [bioconda] (https://bioconda.github.io/) channel that cover the majority of the tools needed in the NGS-pipe we provide conda scripts for DNA and RNA. We recommend the use of conda for the installation.
+[Conda](https://conda.io/docs/) is a package manager that automatically installs software and encapsulates it into an environment. Since a large number of bioinformatic software is available via the [bioconda](https://bioconda.github.io/) channel that cover the majority of the tools needed in the NGS-pipe we provide conda scripts for DNA and RNA. We recommend the use of conda for the installation.
 ## Manual installation
   Installation of tools by hand is also possible but also cumbersome. You will be in charge to find software in the correct version and install it on your own system. Snakemake will require to adjust the path in the config files.
 ## Why not Docker?
@@ -15,7 +15,7 @@ The pipeline comprises a large number of software tools, spanning from aligners,
 
 
 # Conda Installation and Examples
-A large fraction of tools required by the NGS-Pipe is covered by [Conda](https://conda.io/docs/) and the [bioconda] (https://bioconda.github.io/) channel. Installation of tools is performed by a single command. 
+A large fraction of tools required by the NGS-Pipe is covered by [Conda](https://conda.io/docs/) and the [bioconda](https://bioconda.github.io/) channel. Installation of tools is performed by a single command. 
 
 ##  RNA
 
@@ -28,8 +28,8 @@ All tools required for the analysis of RNASeq experiments are provided by conda.
 #The RNA environment (environments/rna_environment.yaml)
 channels:
   - bioconda
-  - defaults
   - conda-forge
+  - defaults
 dependencies:
   - fastqc=0.11.5
   - samtools=1.2
@@ -45,5 +45,19 @@ conda env create -n ngs-pipe-rna --file environments/rna_environment.yaml
 
 #Activate environment
 source activate ngs-pipe-rna
+```
+After the environment is activated all tools are available via commandline and read to be executed in the pipeline.
+
+### Test Run of RNASeq Pipeline
+
+We provide data and a test script to get familiar with how to raw data has to be formatted and how to execute the pipeline. 
+
+```sh
+#1. Go to examples folder:
+cd examples/rna
+#2. Download test data: We provide an additional snakemake pipeline to download test sequences, databases and adapter files:
+./run_prepare_data_locally.sh
+# This will download 8 test data sets, the adapters, the human reference and build the STAR database index
+
 
 ```
