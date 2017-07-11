@@ -16,10 +16,7 @@ In contrast to the WES workflow, which has the goal to identify somatic mutation
 [[images/wgs.png]]
 <\h1>
 
-In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. Afterwards the reads are mapped using BWA (Li, 2009_a, 2013) mem. BWA is widely used and recommended by the GATK [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The mapped reads are then sorted und possible mate pair artifacts resolved using [picard tools](http://broadinstitute.github.io/picard). Then all reads from each sample are merged and secondary alignments removed using [picard tools](http://broadinstitute.github.io/picard) and SAMtools (Li 2009b). This step is followed by removing PCR duplicates with [picard tools](http://broadinstitute.github.io/picard). We then use VarScan2 (Koboldt, 2012) to call copy number changes and annotate them using bedtools (Quinlan, 2010). 
-
-Note that we usually use BicSeq2 (Xi, 2016) instead of/in addition to VarScan2. However, since BicSeq2 is not available via bioconda we make use of Varscan2 in the pre-configured workflow.
-
+In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. Afterwards the reads are mapped using BWA (Li, 2009_a, 2013) mem. BWA is widely used and recommended by the GATK [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The mapped reads are then sorted und possible mate pair artifacts resolved using [picard tools](http://broadinstitute.github.io/picard). Then all reads from each sample are merged and secondary alignments removed using [picard tools](http://broadinstitute.github.io/picard) and SAMtools (Li 2009b). This step is followed by removing PCR duplicates with [picard tools](http://broadinstitute.github.io/picard). We then use BicSeq2 (Xi, 2016) to call copy number changes and annotate them using ANNOVAR (Wang, 2010). 
 
 # RNA Analysis
 
@@ -53,5 +50,7 @@ Sherry, S. T., Ward, M., & Sirotkin, K. (1999). dbSNP—database for single nucl
 Sherry, S. T., Ward, M. H., Kholodov, M., Baker, J., Phan, L., Smigielski, E. M., & Sirotkin, K. (2001). dbSNP: the NCBI database of genetic variation. Nucleic acids research, 29(1), 308-311.
 
 Quinlan, A. R., & Hall, I. M. (2010). BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics, 26(6), 841-842.
+
+Wang, K., Li, M., & Hakonarson, H. (2010). ANNOVAR: functional annotation of genetic variants from high-throughput sequencing data. Nucleic acids research, 38(16), e164-e164.
 
 Xi, R., Lee, S., Xia, Y., Kim, T. M., & Park, P. J. (2016). Copy number analysis of whole-genome data using BIC-seq2 and its application to detection of cancer susceptibility variants. Nucleic acids research, 44(13), 6274-6286.
