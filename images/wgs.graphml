@@ -57,8 +57,8 @@
           <y:Geometry height="40.0" width="126.66045254307093" x="236.16977372846455" y="-135.17500281587468"/>
           <y:Fill color="#99CCFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="right" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="t" textColor="#000000" underlinedText="true" visible="true" width="57.2080078125" x="34.726222365285466" y="4.0">Alignment</y:NodeLabel>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="custom" textColor="#000000" visible="true" width="7.1640625" x="59.748195021535466" y="17.888671875">
+          <y:NodeLabel alignment="right" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="t" textColor="#000000" underlinedText="true" visible="true" width="57.2080078125" x="34.72622236528545" y="4.0">Alignment</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="custom" textColor="#000000" visible="true" width="7.1640625" x="59.74819502153545" y="17.888671875">
 <y:LabelModel>
               <y:SmartNodeLabelModel distance="4.0"/>
             </y:LabelModel>
@@ -66,7 +66,7 @@
               <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.5" nodeRatioX="0.0" nodeRatioY="0.341650390625" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
             </y:ModelParameter>
           </y:NodeLabel>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="b" textColor="#000000" visible="true" width="29.447265625" x="48.606593459035466" y="17.8671875">BWA</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="b" textColor="#000000" visible="true" width="29.447265625" x="48.60659345903545" y="17.8671875">BWA</y:NodeLabel>
         </y:GenericNode>
       </data>
     </node>
@@ -76,8 +76,8 @@
           <y:Geometry height="40.0" width="126.66045254307093" x="236.16977372846455" y="-79.3027168018233"/>
           <y:Fill color="#99CCFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="t" textColor="#000000" underlinedText="true" visible="true" width="41.1142578125" x="42.773097365285466" y="4.0">Sorting</y:NodeLabel>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" modelName="custom" textColor="#000000" visible="true" width="4.0" x="61.330226271535466" y="29.666015625">
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="t" textColor="#000000" underlinedText="true" visible="true" width="41.1142578125" x="42.77309736528545" y="4.0">Sorting</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" modelName="custom" textColor="#000000" visible="true" width="4.0" x="61.33022627153545" y="29.666015625">
             <y:LabelModel>
               <y:SmartNodeLabelModel distance="4.0"/>
             </y:LabelModel>
@@ -85,7 +85,7 @@
               <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.5" nodeRatioX="0.0" nodeRatioY="0.341650390625" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
             </y:ModelParameter>
           </y:NodeLabel>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="b" textColor="#000000" visible="true" width="71.951171875" x="27.354640334035466" y="17.8671875">Picard tools</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="b" textColor="#000000" visible="true" width="71.951171875" x="27.35464033403545" y="17.8671875">Picard tools</y:NodeLabel>
         </y:GenericNode>
       </data>
     </node>
@@ -134,7 +134,7 @@ SAMtools</y:NodeLabel>
           <y:Geometry height="40.0" width="126.66045254307093" x="236.16977372846452" y="160.18642725438224"/>
           <y:Fill color="#99CCFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="t" textColor="#000000" underlinedText="true" visible="true" width="118.8681640625" x="3.896144240285466" y="4.0">Copy number changes</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="t" textColor="#000000" underlinedText="true" visible="true" width="118.8681640625" x="3.89614424028548" y="4.0">Copy number changes</y:NodeLabel>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" modelName="custom" textColor="#000000" visible="true" width="4.0" x="61.33022627153548" y="29.666015625">
             <y:LabelModel>
               <y:SmartNodeLabelModel distance="4.0"/>
@@ -143,7 +143,7 @@ SAMtools</y:NodeLabel>
               <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.5" nodeRatioX="0.0" nodeRatioY="0.341650390625" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
             </y:ModelParameter>
           </y:NodeLabel>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="b" textColor="#000000" visible="true" width="50.06640625" x="38.297023146535466" y="17.8671875">VarScan</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="b" textColor="#000000" visible="true" width="48.806640625" x="38.92690595903548" y="17.8671875">BicSeq2</y:NodeLabel>
         </y:GenericNode>
       </data>
     </node>
@@ -162,7 +162,7 @@ SAMtools</y:NodeLabel>
               <y:SmartNodeLabelModelParameter labelRatioX="0.0" labelRatioY="0.5" nodeRatioX="0.0" nodeRatioY="0.341650390625" offsetX="0.0" offsetY="0.0" upX="0.0" upY="-1.0"/>
             </y:ModelParameter>
           </y:NodeLabel>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="b" textColor="#000000" visible="true" width="57.056640625" x="34.80190595903548" y="17.8671875">BedTools</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="b" textColor="#000000" visible="true" width="63.044921875" x="31.80776533403548" y="17.8671875">ANNOVAR</y:NodeLabel>
         </y:GenericNode>
       </data>
     </node>
@@ -216,7 +216,6 @@ SAMtools</y:NodeLabel>
       </data>
     </edge>
     <edge id="e3" source="n8" target="n4">
-      <data key="d9"/>
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -227,7 +226,6 @@ SAMtools</y:NodeLabel>
       </data>
     </edge>
     <edge id="e4" source="n4" target="n5">
-      <data key="d9"/>
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -238,7 +236,6 @@ SAMtools</y:NodeLabel>
       </data>
     </edge>
     <edge id="e5" source="n6" target="n7">
-      <data key="d9"/>
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -249,7 +246,6 @@ SAMtools</y:NodeLabel>
       </data>
     </edge>
     <edge id="e6" source="n3" target="n8">
-      <data key="d9"/>
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
@@ -260,7 +256,6 @@ SAMtools</y:NodeLabel>
       </data>
     </edge>
     <edge id="e7" source="n5" target="n6">
-      <data key="d9"/>
       <data key="d10">
         <y:PolyLineEdge>
           <y:Path sx="0.0" sy="0.0" tx="0.0" ty="0.0"/>
