@@ -19,10 +19,14 @@ In contrast to the WES workflow, which has the goal to identify somatic mutation
 In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. Afterwards the reads are mapped using BWA (Li, 2009_a, 2013) mem. BWA is widely used and recommended by the GATK [GATK Best Practices](https://software.broadinstitute.org/gatk/best-practices/). The mapped reads are then sorted und possible mate pair artifacts resolved using [picard tools](http://broadinstitute.github.io/picard). Then all reads from each sample are merged and secondary alignments removed using [picard tools](http://broadinstitute.github.io/picard) and SAMtools (Li 2009b). This step is followed by removing PCR duplicates with [picard tools](http://broadinstitute.github.io/picard). We then use BicSeq2 (Xi, 2016) to call copy number changes and annotate them using ANNOVAR (Wang, 2010). 
 
 # RNA Analysis
+The goal in the analysis of RNASeq experiments is to provide reliable information onto which and how often genes are expressed in a sample (referred as gene counting). This information can then be used by statisticians to e.g. estimate the differential gene expression.
 
 <h1 align="center">
 [[images/rna.png]]
 <\h1>
+
+In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. We furthermore use Trimmomatic to remove low quality bases from the end of sequences. The resulting sequences are used as input for the STAR (Dobin 2013) aligner, which is a highly performant and RNA specific read mapper. The last step of the analysis comprises gene counting for which we use featureCounts a multithreaded tools that is capable of mapping reads on genes in only a few minutes.
+
 
 # References
 Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(4), 2114-2120.
@@ -30,6 +34,8 @@ Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer f
 Cingolani, P., Platts, A., Wang, L. L., Coon, M., Nguyen, T., Wang, L., ... & Ruden, D. M. (2012a). A program for annotating and predicting the effects of single nucleotide polymorphisms, SnpEff: SNPs in the genome of Drosophila melanogaster strain w1118; iso-2; iso-3. Fly, 6(2), 80-92.
 
 Cingolani, P., Patel, V. M., Coon, M., Nguyen, T., Land, S. J., Ruden, D. M., & Lu, X. (2012b). Using Drosophila melanogaster as a model for genotoxic chemical mutational studies with a new program, SnpSift. Toxicogenomics in non-mammalian species, 3, 35.
+
+Dobin, A., Davis, C. A., Schlesinger, F., Drenkow, J., Zaleski, C., Jha, S., ... & Gingeras, T. R. (2013). STAR: ultrafast universal RNA-seq aligner. Bioinformatics, 29(1), 15-21.
 
 Forbes, S. A., Beare, D., Gunasekaran, P., Leung, K., Bindal, N., Boutselakis, H., ... & Kok, C. Y. (2014). COSMIC: exploring the world's knowledge of somatic mutations in human cancer. Nucleic acids research, 43(D1), D805-D811.
 
@@ -40,6 +46,8 @@ Li H. and Durbin R. (2009_a). Fast and accurate short read alignment with Burrow
 Li, H. (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. arXiv preprint arXiv:1303.3997.
 
 Li, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., ... & Durbin, R. (2009_b). The sequence alignment/map format and SAMtools. Bioinformatics, 25(16), 2078-2079.
+
+Liao, Y., Smyth, G. K., & Shi, W. (2013). featureCounts: an efficient general purpose program for assigning sequence reads to genomic features. Bioinformatics, 30(7), 923-930.
 
 McKenna, A., Hanna, M., Banks, E., Sivachenko, A., Cibulskis, K., Kernytsky, A., ... & DePristo, M. A. (2010). The Genome Analysis Toolkit: a MapReduce framework for analyzing next-generation DNA sequencing data. Genome research, 20(9), 1297-1303.
 
