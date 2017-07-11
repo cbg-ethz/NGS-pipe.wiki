@@ -25,7 +25,7 @@ The goal in the analysis of RNASeq experiments is to provide reliable informatio
 [[images/rna.png]]
 <\h1>
 
-In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. We furthermore use Trimmomatic to remove low quality bases from the end of sequences. The resulting sequences are used as input for the STAR (Dobin 2013) aligner, which is a highly performant and RNA specific read mapper. The last step of the analysis comprises gene counting for which we use featureCounts a multithreaded tools that is capable of mapping reads on genes in only a few minutes.
+In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimmomatic is a well known tool and provides the user with a palindrome mode that efficiently removes adapters from paired-end sequencing in case of read through. We furthermore use Trimmomatic to remove low quality bases from the end of sequences. The resulting sequences are used as input for the STAR (Dobin 2013) aligner, which is a highly performant and RNA specific read mapper. The last step of the analysis comprises gene counting for which we use featureCounts (Liao 2013) a multithreaded tools that is capable of mapping reads on genes in only a few minutes.
 
 
 # References
