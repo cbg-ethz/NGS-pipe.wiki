@@ -27,7 +27,7 @@
     <node id="n1">
       <data key="d6">
         <y:GenericNode configuration="com.yworks.flowchart.terminator">
-          <y:Geometry height="40.0" width="126.6604525430709" x="326.6697737284645" y="348.7891327927068"/>
+          <y:Geometry height="40.0" width="126.6604525430709" x="326.6697737284645" y="343.48641599088353"/>
           <y:Fill color="#FFFF99" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="18.1328125" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="100.8203125" x="12.92007002153548" y="10.93359375">Gene Expression</y:NodeLabel>
