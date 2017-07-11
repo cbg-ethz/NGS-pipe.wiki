@@ -20,6 +20,13 @@ In order to remove adapter contamination we use Trimmomatic (Bolger 2014). Trimm
 
 Note that we usually use BicSeq2 (Xi, 2016) instead of/in addition to VarScan2. However, since BicSeq2 is not available via bioconda we make use of Varscan2 in the pre-configured workflow.
 
+
+# RNA Analysis
+
+<h1 align="center">
+[[images/rna.png]]
+<\h1>
+
 # References
 Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(4), 2114-2120.
 
