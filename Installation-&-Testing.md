@@ -92,7 +92,6 @@ dependencies:
   - sra-tools=2.8.1
   #- bowtie2=2.3.2
   #- yara=0.9.6
-  #- strelka=2.7.1
   #- snpeff=4.3
   #- snpsift=4.3
   #- freebayes=1.1.0
@@ -100,6 +99,7 @@ dependencies:
   #- pindel=0.2.5b8
   #- bioconductor-deepsnv=1.20.0
   #- vardict-java=1.4.10
+  #- vardict=2017.04.18
 ```
 
 ```sh
@@ -109,7 +109,7 @@ conda env create -n ngs-pipe-dna --file environments/dna_environment.yaml
 #Activate environment
 source activate ngs-pipe-dna
 ```
-After the environment is activated all tools are available via commandline and ready to be executed in the pipeline.
+After the environment is activated all tools are available via command line and ready to be executed in the pipeline.
 
 ### Test Run of DNA Pipeline
 
@@ -122,7 +122,7 @@ cd examples/dna
 #   download test sequences, databases and adapter files:
 ./run_prepare_data_locally.sh
 # This will download 6 test data sets, the adapters, regions file,
-# the human reference and build the STAR database index
+# the human reference and build the BWA database index
 #3. Execute the DNA Pipeline:
 ./run_analysis_locally.sh
 # This will execute: RAW --> QC(Trimmomatic) --> Mapping(BWA) --> Sort(Picard)
@@ -144,3 +144,4 @@ cd examples/dna
 |[annovar](http://annovar.openbioinformatics.org/en/latest/)|Optional||current|
 |[facets](https://github.com/mskcc/facets)|Optional||current|
 |[somaticseq](https://github.com/bioinform/somaticseq)|Optional||v2.1.2|
+|[strelka](https://github.com/Illumina/strelka)|Optional|current|
