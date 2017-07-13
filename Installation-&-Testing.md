@@ -109,7 +109,7 @@ conda env create -n ngs-pipe-dna --file environments/dna_environment.yaml
 #Activate environment
 source activate ngs-pipe-dna
 ```
-After the environment is activated all tools are available via commandline and read to be executed in the pipeline.
+After the environment is activated all tools are available via commandline and ready to be executed in the pipeline.
 
 ### Test Run of DNA Pipeline
 
