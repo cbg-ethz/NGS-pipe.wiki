@@ -46,11 +46,11 @@ conda env create -n ngs-pipe-rna --file environments/rna_environment.yaml
 #Activate environment
 source activate ngs-pipe-rna
 ```
-After the environment is activated all tools are available via commandline and read to be executed in the pipeline.
+After the environment is activated all tools are available via commandline and ready to be executed in the pipeline.
 
 ### Test Run of RNASeq Pipeline
 
-We provide data and a test script to get familiar with how to raw data has to be formatted and how to execute the pipeline. 
+We provide data and a test script to get familiar with how the raw data has to be formatted and how to execute the pipeline. 
 
 ```sh
 #1. Go to examples folder:
@@ -113,7 +113,7 @@ After the environment is activated all tools are available via commandline and r
 
 ### Test Run of DNA Pipeline
 
-We provide data and a test script to get familiar with how to raw data has to be formatted and how to execute the pipeline. However, this test script doesn't execute the full pipeline but only a subset due to limitations of tools installable by conda. The full pipeline can be executed once all required tools are installed. 
+We provide data and a test script to get familiar with how the raw data has to be formatted and how to execute the pipeline. However, this test script doesn't execute the full pipeline but only a subset due to limitations of tools installable by conda. The full pipeline can be executed once all required tools are installed. 
 
 ```sh
 #1. Go to examples folder:
