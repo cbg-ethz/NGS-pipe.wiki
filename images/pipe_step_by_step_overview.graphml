@@ -97,7 +97,7 @@ Indels</y:NodeLabel>
           <y:Geometry height="40.0" width="126.66045254307096" x="326.6697737284645" y="342.56956921222815"/>
           <y:Fill color="#FFFF005D" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="c" textColor="#000000" underlinedText="true" visible="true" width="89.498046875" x="18.58120283403548" y="12.111328125">Gene Expression</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="c" textColor="#000000" underlinedText="true" visible="true" width="107.2080078125" x="9.72622236528548" y="12.111328125">Expression Analysis</y:NodeLabel>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" modelName="custom" textColor="#000000" visible="true" width="4.0" x="61.33022627153548" y="29.666015625">
             <y:LabelModel>
               <y:SmartNodeLabelModel distance="4.0"/>
@@ -151,7 +151,8 @@ Indels</y:NodeLabel>
           <y:Geometry height="40.0" width="126.66045254307096" x="-14.12875428425943" y="398.4418552262795"/>
           <y:Fill color="#99CCFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="c" textColor="#000000" underlinedText="true" visible="true" width="74.244140625" x="26.20815595903548" y="12.111328125">Copy Number</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="27.5546875" modelName="internal" modelPosition="c" textColor="#000000" underlinedText="true" visible="true" width="74.244140625" x="26.20815595903548" y="6.22265625">Copy Number
+Estimation</y:NodeLabel>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="custom" textColor="#000000" visible="true" width="7.1640625" x="59.74819502153548" y="17.888671875">
 <y:LabelModel>
               <y:SmartNodeLabelModel distance="4.0"/>
@@ -187,7 +188,7 @@ Indels</y:NodeLabel>
           <y:Geometry height="40.0" width="126.66045254307093" x="156.2705097221026" y="398.4418552262795"/>
           <y:Fill color="#99CCFF" transparent="false"/>
           <y:BorderStyle color="#000000" type="line" width="1.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="c" textColor="#000000" underlinedText="true" visible="true" width="94.517578125" x="16.07143720903548" y="12.111328125">Variant Combiner</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="15.77734375" modelName="internal" modelPosition="c" textColor="#000000" underlinedText="true" visible="true" width="89.9716796875" x="18.34438642778548" y="12.111328125">Variant Combine</y:NodeLabel>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="10" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" hasText="false" height="4.0" modelName="custom" textColor="#000000" visible="true" width="4.0" x="61.33022627153548" y="29.666015625">
             <y:LabelModel>
               <y:SmartNodeLabelModel distance="4.0"/>
