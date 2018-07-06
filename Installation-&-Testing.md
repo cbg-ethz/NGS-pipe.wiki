@@ -44,7 +44,7 @@ dependencies:
 conda env create -n ngs-pipe-rna --file environments/rna_environment.yaml
 
 #Activate environment
-source activate ngs-pipe-rna
+conda activate ngs-pipe-rna
 ```
 After the environment is activated all tools are available via commandline and ready to be executed in the pipeline.
 
@@ -107,7 +107,7 @@ dependencies:
 conda env create -n ngs-pipe-dna --file environments/dna_environment.yaml
 
 #Activate environment
-source activate ngs-pipe-dna
+conda activate ngs-pipe-dna
 ```
 After the environment is activated all tools are available via command line and ready to be executed in the pipeline.
 
